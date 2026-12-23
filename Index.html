@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Ekonomi Kelas X - Permintaan dan Penawaran | SMAN 29 Maluku Tengah</title>
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & RESET (Tema Biru Laut Maluku)
+           100% Offline - Tanpa font eksternal atau CDN
+           ========================================================================== */
+        :root {
+            --primary: #005b96;       /* Biru Laut Maluku */
+            --primary-dark: #03396c;  /* Biru Samudra */
+            --primary-light: #0082c8; /* Biru Pantai Cerah */
+            --secondary: #00b4d8;     /* Cyan Laut */
+            --accent: #f59e0b;        /* Emas / Cengkih */
+            --accent-hover: #d97706;
+            --success: #10b981;       /* Hijau Pala */
+            --danger: #ef4444;        /* Merah Karang */
+            --bg-body: #f0f7fc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 2px 6px rgba(0, 91, 150, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 91, 150, 0.12);
+            --shadow-lg: 0 16px 36px rgba(3, 57, 108, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header Utama */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, var(--primary-light) 100%);
+            color: #fff;
+            padding: 16px 24px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .school-logo {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 2px solid #fde68a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: #fde68a;
+            text-align: center;
+            line-height: 1.05;
+        }
+
+        .brand-title h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-title p {
+            font-size: 0.78rem;
+            color: #bae6fd;
+        }
+
+        .timer-badge {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-badge.warning {
+            background: var(--danger);
+            border-color: #fecaca;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1160px;
+            margin: 24px auto;
+            padding: 0 20px 48px;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .card-accent {
+            border-top: 5px solid var(--primary);
+        }
+
+        .card-gold {
+            border-left: 5px solid var(--accent);
+            background: #fffbeb;
+        }
+
+        .hero-box {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .hero-box .tag {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.25);
+            border: 1px solid #fde68a;
+            color: #fde68a;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .hero-box h2 {
+            font-size: 1.9rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .hero-meta span {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+
+        /* Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 290px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 91, 150, 0.14);
+        }
+
+        textarea.form-control {
+            min-height: 170px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 91, 150, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: #e0f2fe;
+        }
+
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: 0.84rem;
+        }
+
+        /* Pilihan Ganda */
+        .pg-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: left;
+            font-size: 0.96rem;
+            color: var(--text-main);
+        }
+
+        .pg-option:hover {
+            border-color: var(--primary-light);
+            background: #f0f9ff;
+        }
+
+        .pg-option.selected {
+            border-color: var(--primary);
+            background: #e0f2fe;
+            font-weight: 600;
+        }
+
+        .opt-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .pg-option.selected .opt-letter {
+            background: var(--accent-hover);
+        }
+
+        /* Navigasi Nomor Soal */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .q-num-btn {
+            aspect-ratio: 1;
+            border: 2px solid #cbd5e1;
+            background: #fff;
+            color: var(--text-main);
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .q-num-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .q-num-btn.answered {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        .q-num-btn.current {
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 0 3px rgba(0, 91, 150, 0.25);
+            transform: scale(1.05);
+        }
+
+        .legend-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        /* Tabel Soal */
+        .eco-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.9rem;
+        }
+
+        .eco-table th, .eco-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        .eco-table th {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .eco-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .badge-blue { background: #e0f2fe; color: var(--primary-dark); }
+        .badge-amber { background: #fef3c7; color: #92400e; }
+        .badge-green { background: #d1fae5; color: #065f46; }
+
+        /* Hasil Summary */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Modal Kustom (Tanpa alert/confirm) */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 26px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            z-index: 1200;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.25s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsif */
+        @media (max-width: 900px) {
+            .grid-2, .exam-layout, .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-box h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .app-header, .no-print, .toast, .modal-backdrop {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+            }
+            .container {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #94a3b8;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER APLIKASI -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand-box">
+                <div class="school-logo">SMAN<br>29</div>
+                <div class="brand-title">
+                    <h1>SMA NEGERI 29 MALUKU TENGAH</h1>
+                    <p>Asesmen Tengah Semester • Ekonomi Kelas X / Fase E</p>
+                </div>
+            </div>
+            <div class="timer-badge" id="timerBadge">
+                <span>⏱️</span>
+                <span id="timerDisplay">60:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================================
+             HALAMAN 1: BERANDA & IDENTITAS PESERTA DIDIK
+             ===================================================================== -->
+        <section id="view-start" class="view-section active">
+            <div class="hero-box">
+                <span class="tag">Aplikasi Asesmen Offline</span>
+                <h2>ASESMEN TENGAH SEMESTER<br>EKONOMI KELAS X</h2>
+                <p style="color:#e0f2fe; font-size:1rem;">Materi Pokok: Permintaan dan Penawaran</p>
+                <div class="hero-meta">
+                    <span>🏫 SMA Negeri 29 Maluku Tengah</span>
+                    <span>👩‍🏫 Guru: Emy Lahamusina, SE</span>
+                    <span>📝 10 Pilihan Ganda & 5 Uraian</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- Formulir Identitas -->
+                <div class="card card-accent">
+                    <h3 style="color:var(--primary-dark); margin-bottom:14px;">👤 Identitas Peserta Didik</h3>
+                    <div class="form-group">
+                        <label for="inputNama">Nama Lengkap *</label>
+                        <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Siti Rahmawati">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputKelas">Kelas *</label>
+                        <input type="text" id="inputKelas" class="form-control" placeholder="Contoh: X Merdeka 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputNoPeserta">Nomor Peserta *</label>
+                        <input type="text" id="inputNoPeserta" class="form-control" placeholder="Contoh: ATS-012">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputDurasi">Durasi Waktu (Menit) — <em>Pengaturan Guru</em></label>
+                        <input type="number" id="inputDurasi" class="form-control" value="60" min="5" max="180">
+                    </div>
+                    <button class="btn btn-accent" style="width:100%; padding:13px;" onclick="startExam()">
+                        MULAI ASESMEN ➔
+                    </button>
+                </div>
+
+                <!-- Petunjuk Pengerjaan -->
+                <div class="card card-gold">
+                    <h3 style="color:#92400e; margin-bottom:12px;">📋 Petunjuk Pengerjaan</h3>
+                    <ol style="padding-left:20px; font-size:0.93rem; line-height:1.85; color:#334155;">
+                        <li>Peserta didik wajib mengisi identitas sebelum memulai.</li>
+                        <li>Jumlah soal terdiri dari <strong>10 pilihan ganda</strong> dan <strong>5 uraian</strong>.</li>
+                        <li>Bacalah setiap soal dengan teliti.</li>
+                        <li>Pilih satu jawaban yang paling tepat untuk soal pilihan ganda (A–E).</li>
+                        <li>Tuliskan jawaban uraian pada kolom yang tersedia.</li>
+                        <li>Peserta didik dapat berpindah antarsoal melalui panel nomor soal.</li>
+                        <li>Jawaban yang sudah diisi <strong>tersimpan secara otomatis</strong> di browser.</li>
+                        <li>Periksa kembali seluruh jawaban sebelum mengakhiri asesmen.</li>
+                        <li>Setelah selesai, tekan tombol <strong>SELESAI DAN KIRIM</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 2: PENGERJAAN SOAL
+             ===================================================================== -->
+        <section id="view-exam" class="view-section">
+            <div class="exam-layout">
+                <!-- Area Soal Aktif -->
+                <div>
+                    <div class="card card-accent" id="questionCard">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                            <div>
+                                <span class="badge badge-blue" id="qTypeBadge">Pilihan Ganda</span>
+                                <span class="badge badge-amber" id="qNumberBadge">Soal 1 dari 15</span>
+                            </div>
+                            <span style="font-size:0.8rem; color:var(--success); font-weight:600;" id="autoSaveStatus">✓ Tersimpan otomatis</span>
+                        </div>
+
+                        <div id="qText" style="font-size:1.05rem; font-weight:600; color:var(--primary-dark); margin-bottom:14px;"></div>
+                        <div id="qMedia" style="margin-bottom:16px;"></div>
+                        <div id="qAnswerArea"></div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:24px; padding-top:16px; border-top:1px solid #e2e8f0; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-outline" id="btnPrev" onclick="prevQuestion()">← Sebelumnya</button>
+                            <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Selanjutnya ➔</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Navigasi Nomor Soal -->
+                <aside class="card" style="position:sticky; top:88px;">
+                    <h4 style="color:var(--primary-dark); margin-bottom:4px;">Navigasi Nomor Soal</h4>
+                    <p style="font-size:0.78rem; color:var(--text-muted);" id="studentMiniInfo">-</p>
+
+                    <div style="margin-top:10px; font-size:0.78rem; font-weight:700; color:var(--primary);">A. Pilihan Ganda (1–10)</div>
+                    <div class="nav-grid" id="navGridPG"></div>
+
+                    <div style="margin-top:10px; font-size:0.78rem; font-weight:700; color:var(--accent-hover);">B. Uraian (11–15)</div>
+                    <div class="nav-grid" id="navGridUraian"></div>
+
+                    <div class="legend-row">
+                        <span><i class="legend-dot" style="background:var(--success);"></i>Sudah dijawab</span>
+                        <span><i class="legend-dot" style="background:#fff; border:1px solid #cbd5e1;"></i>Belum</span>
+                    </div>
+
+                    <hr style="border:none; border-top:1px solid #e2e8f0; margin:16px 0;">
+
+                    <div style="font-size:0.85rem; margin-bottom:12px; text-align:center;">
+                        Terjawab: <strong id="answeredCountLabel" style="color:var(--primary);">0 / 15</strong>
+                    </div>
+
+                    <button class="btn btn-success" style="width:100%;" onclick="openConfirmModal()">
+                        ✅ SELESAI DAN KIRIM
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 3: HASIL ASESMEN & PANEL GURU
+             ===================================================================== -->
+        <section id="view-result" class="view-section">
+            <div class="card card-accent">
+                <div style="text-align:center; border-bottom:2px solid #e2e8f0; padding-bottom:16px; margin-bottom:20px;">
+                    <h2 style="color:var(--primary-dark);">HASIL ASESMEN TENGAH SEMESTER</h2>
+                    <p style="color:var(--text-muted); font-size:0.95rem;">Ekonomi Kelas X (Fase E) • SMA Negeri 29 Maluku Tengah • Guru: Emy Lahamusina, SE</p>
+                </div>
+
+                <!-- Identitas Peserta Didik -->
+                <div class="grid-2" style="background:#f8fafc; padding:16px; border-radius:var(--radius-sm); border:1px solid #e2e8f0; margin-bottom:16px;">
+                    <div>
+                        <small style="color:var(--text-muted);">Nama Lengkap</small>
+                        <div style="font-weight:700; font-size:1.02rem;" id="resNama">-</div>
+                    </div>
+                    <div>
+                        <small style="color:var(--text-muted);">Kelas / Nomor Peserta</small>
+                        <div style="font-weight:700; font-size:1.02rem;" id="resKelasNo">-</div>
+                    </div>
+                    <div>
+                        <small style="color:var(--text-muted);">Waktu Selesai</small>
+                        <div style="font-weight:600;" id="resWaktu">-</div>
+                    </div>
+                    <div>
+                        <small style="color:var(--text-muted);">Status Uraian</small>
+                        <div style="font-weight:700; color:var(--accent-hover);" id="resStatusUraian">Menunggu Penilaian Guru</div>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Skor -->
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-val" id="resTerjawab">0 / 15</div>
+                        <div class="stat-lbl">Soal Terjawab</div>
+                    </div>
+                    <div class="stat-box" style="background:#e0f2fe;">
+                        <div class="stat-val" style="color:var(--primary);" id="resSkorPG">0 / 50</div>
+                        <div class="stat-lbl">Skor Pilihan Ganda</div>
+                    </div>
+                    <div class="stat-box" style="background:#fef3c7;">
+                        <div class="stat-val" style="color:#92400e;" id="resSkorUraian">- / 50</div>
+                        <div class="stat-lbl">Skor Uraian (Guru)</div>
+                    </div>
+                    <div class="stat-box" style="background:#d1fae5;">
+                        <div class="stat-val" style="color:#065f46;" id="resNilaiAkhir">- / 100</div>
+                        <div class="stat-lbl">Nilai Akhir</div>
+                    </div>
+                </div>
+
+                <div class="card-gold" style="padding:14px 18px; border-radius:var(--radius-sm); font-size:0.9rem; margin-bottom:20px;">
+                    <strong>Keterangan:</strong> Nilai Pilihan Ganda dihitung otomatis (Benar × 5 poin, maksimal 50).
+                    Jawaban Uraian (maksimal 50 poin) dinilai oleh guru menggunakan rubrik penilaian. Kunci jawaban tidak ditampilkan kepada peserta didik selama asesmen berlangsung.
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+                    <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak Hasil Asesmen</button>
+                    <button class="btn btn-success" onclick="downloadATSCertificate()">📜 Unduh Sertifikat (PNG)</button>
+                    <button class="btn btn-accent" onclick="exportToCSV()">📥 Ekspor Hasil (CSV)</button>
+                    <button class="btn btn-outline" onclick="toggleTeacherPanel()">👩‍🏫 Panel Penilaian Guru</button>
+                    <button class="btn btn-danger btn-sm" onclick="openResetModal()">🔄 Peserta Didik Baru</button>
+                </div>
+            </div>
+
+            <!-- Kartu Pratinjau Sertifikat Digital ATS -->
+            <div class="card card-gold" style="text-align:center;">
+                <h3 style="color:#92400e; margin-bottom:6px;">🎓 Sertifikat Digital Asesmen Tengah Semester</h3>
+                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+                    Sertifikat ini dibuat otomatis berdasarkan identitas dan hasil asesmenmu. Klik tombol <strong>Unduh Sertifikat (PNG)</strong> untuk menyimpannya secara offline.
+                </p>
+                <div style="overflow-x:auto; padding:6px;">
+                    <canvas id="atsCertificateCanvas" width="900" height="636" style="max-width:100%; height:auto; border-radius:var(--radius-sm); box-shadow:var(--shadow-md); border:1px solid #cbd5e1;"></canvas>
+                </div>
+            </div>
+
+            <!-- Panel Penilaian Uraian Khusus Guru -->
+            <div class="card" id="teacherPanel" style="display:none;">
+                <h3 style="color:var(--primary-dark); margin-bottom:6px;">👩‍🏫 Panel Penilaian Uraian (Khusus Guru)</h3>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;">
+                    Periksa jawaban peserta didik di bawah ini lalu berikan skor <strong>0 – 10</strong> untuk setiap soal uraian berdasarkan rubrik penilaian.
+                </p>
+                <div id="essayGradingList"></div>
+                <div class="no-print" style="text-align:right; margin-top:16px;">
+                    <button class="btn btn-success" onclick="saveTeacherScores()">💾 Hitung & Simpan Nilai Akhir</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL KONFIRMASI SELESAI -->
+    <div class="modal-backdrop" id="confirmModal">
+        <div class="modal-box">
+            <h3 style="color:var(--primary-dark); margin-bottom:10px;">Konfirmasi Selesai Asesmen</h3>
+            <p id="confirmText" style="font-size:0.93rem; color:var(--text-muted); margin-bottom:20px;"></p>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn btn-outline" onclick="closeConfirmModal()">Periksa Kembali</button>
+                <button class="btn btn-success" onclick="finishExam()">Ya, Selesai & Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI RESET -->
+    <div class="modal-backdrop" id="resetModal">
+        <div class="modal-box">
+            <h3 style="color:var(--danger); margin-bottom:10px;">Mulai untuk Peserta Baru?</h3>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:20px;">
+                Pastikan hasil peserta didik sebelumnya sudah dicetak atau diekspor ke CSV sebelum menghapus jawaban.
+            </p>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn btn-outline" onclick="closeResetModal()">Batal</button>
+                <button class="btn btn-danger" onclick="resetExam()">Ya, Hapus & Mulai Baru</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* ==========================================================================
+           DATA SOAL: 10 PILIHAN GANDA (A-E) + 5 URAIAN
+           Materi: Permintaan dan Penawaran (Ekonomi Kelas X / Fase E)
+           ========================================================================== */
+        const questions = [
+            // --- 10 SOAL PILIHAN GANDA ---
+            {
+                id: 1,
+                type: 'pg',
+                text: 'Sejumlah barang atau jasa yang ingin dan mampu dibeli oleh konsumen pada berbagai tingkat harga dan dalam periode waktu tertentu disebut...',
+                opts: ['Penawaran efektif', 'Permintaan', 'Keseimbangan pasar', 'Produksi barang', 'Distribusi barang'],
+                ans: 1
+            },
+            {
+                id: 2,
+                type: 'pg',
+                text: 'Menurut hukum permintaan, apabila harga ikan cakalang segar di Pasar Masohi turun dari Rp40.000/kg menjadi Rp25.000/kg (ceteris paribus), maka...',
+                opts: [
+                    'Jumlah ikan cakalang yang diminta konsumen akan menurun',
+                    'Jumlah ikan cakalang yang diminta konsumen akan meningkat',
+                    'Penawaran ikan cakalang oleh nelayan pasti bertambah',
+                    'Selera masyarakat terhadap ikan cakalang hilang',
+                    'Tidak ada perubahan pada jumlah barang yang diminta'
+                ],
+                ans: 1
+            },
+            {
+                id: 3,
+                type: 'pg',
+                text: 'Berikut ini yang merupakan faktor yang memengaruhi PERMINTAAN masyarakat terhadap suatu barang adalah...',
+                opts: [
+                    'Biaya bahan bakar melaut bagi nelayan',
+                    'Teknologi mesin pengering cengkih',
+                    'Pendapatan masyarakat dan selera konsumen',
+                    'Pajak produksi yang dikenakan pemerintah',
+                    'Kondisi cuaca buruk di perairan Maluku'
+                ],
+                ans: 2
+            },
+            {
+                id: 4,
+                type: 'pg',
+                text: 'Ketika harga beras di pasaran naik cukup tinggi, sebagian keluarga di Maluku beralih mengonsumsi sagu dan umbi-umbian hasil kebun. Dalam ilmu ekonomi, hubungan antara beras dan sagu tersebut merupakan contoh barang...',
+                opts: ['Komplementer', 'Substitusi', 'Bebas', 'Mewah', 'Inferior'],
+                ans: 1
+            },
+            {
+                id: 5,
+                type: 'pg',
+                text: 'Perhatikan tabel permintaan pala kering di Maluku Tengah berikut ini! Berdasarkan tabel tersebut, bentuk kemiringan (slope) kurva permintaan yang terbentuk adalah...',
+                media: `
+                    <table class="eco-table">
+                        <thead><tr><th>Harga / Kg (P)</th><th>Jumlah Diminta (Qd)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Rp 120.000</td><td>20 Kg</td></tr>
+                            <tr><td>Rp 100.000</td><td>35 Kg</td></tr>
+                            <tr><td>Rp 80.000</td><td>50 Kg</td></tr>
+                            <tr><td>Rp 60.000</td><td>65 Kg</td></tr>
+                        </tbody>
+                    </table>`,
+                opts: [
+                    'Miring dari kiri bawah ke kanan atas (positif)',
+                    'Miring dari kiri atas ke kanan bawah (negatif)',
+                    'Mendatar sejajar sumbu jumlah (horizontal)',
+                    'Tegak lurus sejajar sumbu harga (vertikal)',
+                    'Membentuk lingkaran tertutup'
+                ],
+                ans: 1
+            },
+            {
+                id: 6,
+                type: 'pg',
+                text: 'Pengertian penawaran (supply) yang paling tepat adalah...',
+                opts: [
+                    'Keinginan konsumen memiliki barang tanpa kemampuan membayar',
+                    'Jumlah barang yang dibutuhkan masyarakat selama satu tahun',
+                    'Sejumlah barang dan jasa yang tersedia dan siap dijual oleh produsen pada berbagai tingkat harga',
+                    'Proses pertukaran uang dengan barang di pasar tradisional',
+                    'Kenaikan harga barang secara terus-menerus dalam waktu singkat'
+                ],
+                ans: 2
+            },
+            {
+                id: 7,
+                type: 'pg',
+                text: 'Menurut hukum penawaran, hubungan antara harga barang (P) dan jumlah barang yang ditawarkan oleh penjual (Qs) bersifat...',
+                opts: [
+                    'Berbanding terbalik (negatif)',
+                    'Tidak saling memengaruhi',
+                    'Searah / sebanding (positif)',
+                    'Selalu konstan pada setiap harga',
+                    'Menurun saat harga naik'
+                ],
+                ans: 2
+            },
+            {
+                id: 8,
+                type: 'pg',
+                text: 'Saat musim angin timur dan gelombang tinggi di perairan Maluku Tengah, banyak nelayan tidak dapat melaut sehingga stok ikan segar di pasar berkurang. Dampak langsung kondisi tersebut terhadap kurva penawaran ikan segar adalah...',
+                opts: [
+                    'Kurva penawaran bergeser ke kanan',
+                    'Kurva penawaran bergeser ke kiri',
+                    'Kurva permintaan bergeser ke kiri',
+                    'Titik keseimbangan bergerak turun',
+                    'Jumlah ikan yang ditawarkan menjadi tak terbatas'
+                ],
+                ans: 1
+            },
+            {
+                id: 9,
+                type: 'pg',
+                text: 'Perhatikan perbedaan berikut: (1) Kurva miring negatif, (2) Berasal dari sudut pandang penjual/produsen, (3) Harga naik menyebabkan jumlah barang naik, (4) Berasal dari sudut pandang pembeli/konsumen. Ciri yang tepat untuk PENAWARAN ditunjukkan oleh nomor...',
+                opts: ['(1) dan (2)', '(1) dan (4)', '(2) dan (3)', '(2) dan (4)', '(3) dan (4)'],
+                ans: 2
+            },
+            {
+                id: 10,
+                type: 'pg',
+                text: 'Perhatikan grafik keseimbangan pasar cengkih berikut ini! Berdasarkan grafik tersebut, titik keseimbangan pasar (Ekuilibrium) terjadi pada...',
+                media: `
+                    <div style="text-align:center; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;">
+                        <svg viewBox="0 0 360 200" width="100%" style="max-width:380px;" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="60" y1="20" x2="60" y2="165" stroke="#03396c" stroke-width="2.5"/>
+                            <line x1="60" y1="165" x2="320" y2="165" stroke="#03396c" stroke-width="2.5"/>
+                            <text x="52" y="26" text-anchor="end" font-size="11" fill="#03396c" font-weight="bold">P (Rp rb)</text>
+                            <text x="322" y="170" font-size="11" fill="#03396c" font-weight="bold">Q (Kg)</text>
+                            <!-- Kurva D -->
+                            <line x1="85" y1="35" x2="290" y2="150" stroke="#ef4444" stroke-width="3"/>
+                            <text x="295" y="150" font-size="12" fill="#ef4444" font-weight="bold">D</text>
+                            <!-- Kurva S -->
+                            <line x1="85" y1="150" x2="290" y2="35" stroke="#10b981" stroke-width="3"/>
+                            <text x="295" y="38" font-size="12" fill="#10b981" font-weight="bold">S</text>
+                            <!-- Titik E -->
+                            <line x1="60" y1="92" x2="187" y2="92" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4"/>
+                            <line x1="187" y1="92" x2="187" y2="165" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4"/>
+                            <circle cx="187" cy="92" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+                            <text x="54" y="96" text-anchor="end" font-size="11" fill="#03396c" font-weight="bold">100</text>
+                            <text x="187" y="182" text-anchor="middle" font-size="11" fill="#03396c" font-weight="bold">50</text>
+                            <text x="196" y="88" font-size="12" fill="#b45309" font-weight="bold">E</text>
+                        </svg>
+                    </div>`,
+                opts: [
+                    'Harga Rp 50.000 dengan jumlah 100 kg',
+                    'Harga Rp 100.000 dengan jumlah 50 kg',
+                    'Harga Rp 100.000 dengan jumlah 100 kg',
+                    'Harga Rp 50.000 dengan jumlah 50 kg',
+                    'Harga Rp 150.000 dengan jumlah 25 kg'
+                ],
+                ans: 1
+            },
+
+            // --- 5 SOAL URAIAN ---
+            {
+                id: 11,
+                type: 'uraian',
+                text: 'Jelaskan bunyi Hukum Permintaan dan Hukum Penawaran, serta jelaskan apa yang dimaksud dengan asumsi ceteris paribus!',
+                rubric: 'Menjelaskan bunyi hukum permintaan (3 poin), hukum penawaran (3 poin), dan pengertian ceteris paribus (4 poin).'
+            },
+            {
+                id: 12,
+                type: 'uraian',
+                text: 'Jelaskan 3 perbedaan utama antara permintaan dan penawaran berdasarkan sudut pandang pelaku, hubungan harga dengan jumlah barang, dan kemiringan kurvanya!',
+                rubric: 'Menyebutkan 3 perbedaan dengan tepat dan jelas (masing-masing ~3 poin, kelengkapan penjelasan 1 poin).'
+            },
+            {
+                id: 13,
+                type: 'uraian',
+                text: 'Analisislah perubahan harga dan jumlah barang yang diminta apabila menjelang hari raya besar di Maluku terjadi peningkatan pendapatan masyarakat dan kebutuhan konsumsi barang pokok!',
+                rubric: 'Mengidentifikasi kurva permintaan bergeser ke kanan (4 poin), menganalisis dampak kenaikan harga (3 poin) dan jumlah keseimbangan (3 poin).'
+            },
+            {
+                id: 14,
+                type: 'uraian',
+                text: 'Analisislah kasus pasar lokal berikut: Pada saat panen raya cengkih di Maluku Tengah, jumlah cengkih yang dijual petani sangat melimpah sementara permintaan pembeli tetap. Bagaimana dampaknya terhadap kurva penawaran dan harga cengkih di pasar?',
+                rubric: 'Menjelaskan penawaran meningkat/kurva S bergeser ke kanan (5 poin) dan dampaknya harga cengkih cenderung turun (5 poin).'
+            },
+            {
+                id: 15,
+                type: 'uraian',
+                text: 'Diketahui fungsi permintaan suatu barang Qd = 80 - P dan fungsi penawaran Qs = 20 + P. Hitunglah harga keseimbangan (P*) dan jumlah keseimbangan (Q*) pasar tersebut beserta langkah penyelesaiannya!',
+                rubric: 'Menulis syarat Qd = Qs (2 poin), mencari P* = 30 (4 poin), dan mencari Q* = 50 (4 poin).'
+            }
+        ];
+
+        /* ==========================================================================
+           STATE & LOCAL STORAGE
+           ========================================================================== */
+        const STORAGE_KEY = 'ats_ekonomi_x_sman29_malteng_v1';
+        let state = {
+            started: false,
+            finished: false,
+            student: { nama: '', kelas: '', noPeserta: '' },
+            durationMin: 60,
+            remainingSec: 3600,
+            currentIndex: 0,
+            answers: {},      // { 1: 0..4, ..., 11: "teks", ... }
+            essayScores: {},  // { 11: 0..10, ... }
+            finishedAt: ''
+        };
+        let timerInterval = null;
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Gagal menyimpan ke localStorage:', e);
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat localStorage:', e);
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        /* ==========================================================================
+           NAVIGASI VIEW & MULAI ASESMEN
+           ========================================================================== */
+        function showView(id) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startExam() {
+            const nama = document.getElementById('inputNama').value.trim();
+            const kelas = document.getElementById('inputKelas').value.trim();
+            const noPeserta = document.getElementById('inputNoPeserta').value.trim();
+            const durasi = parseInt(document.getElementById('inputDurasi').value, 10) || 60;
+
+            if (!nama || !kelas || !noPeserta) {
+                showToast('Mohon lengkapi Nama, Kelas, dan Nomor Peserta terlebih dahulu!');
+                return;
+            }
+
+            state.student = { nama, kelas, noPeserta };
+            state.durationMin = Math.max(5, Math.min(180, durasi));
+            state.remainingSec = state.durationMin * 60;
+            state.started = true;
+            state.finished = false;
+            state.currentIndex = 0;
+            saveState();
+
+            renderExamUI();
+            startTimer();
+            showView('view-exam');
+        }
+
+        /* ==========================================================================
+           TIMER HITUNG MUNDUR
+           ========================================================================== */
+        function startTimer() {
+            const badge = document.getElementById('timerBadge');
+            badge.style.display = 'flex';
+            updateTimerText();
+
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (state.finished) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+                state.remainingSec--;
+                if (state.remainingSec <= 0) {
+                    state.remainingSec = 0;
+                    clearInterval(timerInterval);
+                    showToast('Waktu habis! Jawaban tersimpan dan asesmen berakhir.');
+                    finishExam();
+                } else {
+                    if (state.remainingSec % 5 === 0) saveState();
+                }
+                updateTimerText();
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const m = Math.floor(state.remainingSec / 60);
+            const s = state.remainingSec % 60;
+            const text = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = text;
+            document.getElementById('timerBadge').classList.toggle('warning', state.remainingSec <= 300);
+        }
+
+        /* ==========================================================================
+           RENDER SOAL & NAVIGASI NOMOR
+           ========================================================================== */
+        function renderExamUI() {
+            document.getElementById('studentMiniInfo').textContent =
+                `${state.student.nama} • ${state.student.kelas} (${state.student.noPeserta})`;
+            renderNavGrid();
+            renderCurrentQuestion();
+        }
+
+        function isAnswered(q) {
+            const val = state.answers[q.id];
+            if (q.type === 'pg') return val !== undefined && val !== null;
+            return typeof val === 'string' && val.trim().length > 0;
+        }
+
+        function renderNavGrid() {
+            const pgGrid = document.getElementById('navGridPG');
+            const urGrid = document.getElementById('navGridUraian');
+            pgGrid.innerHTML = '';
+            urGrid.innerHTML = '';
+            let count = 0;
+
+            questions.forEach((q, idx) => {
+                const answered = isAnswered(q);
+                if (answered) count++;
+
+                const btn = document.createElement('button');
+                btn.className = 'q-num-btn';
+                if (answered) btn.classList.add('answered');
+                if (idx === state.currentIndex) btn.classList.add('current');
+                btn.textContent = q.id;
+                btn.onclick = () => {
+                    state.currentIndex = idx;
+                    saveState();
+                    renderExamUI();
+                };
+
+                if (q.type === 'pg') pgGrid.appendChild(btn);
+                else urGrid.appendChild(btn);
+            });
+
+            document.getElementById('answeredCountLabel').textContent = `${count} / ${questions.length}`;
+        }
+
+        function renderCurrentQuestion() {
+            const q = questions[state.currentIndex];
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            document.getElementById('qTypeBadge').textContent =
+                q.type === 'pg' ? 'Pilihan Ganda (5 Poin)' : 'Uraian (Maks 10 Poin)';
+            document.getElementById('qTypeBadge').className =
+                q.type === 'pg' ? 'badge badge-blue' : 'badge badge-amber';
+            document.getElementById('qNumberBadge').textContent = `Soal ${q.id} dari ${questions.length}`;
+
+            document.getElementById('qText').textContent = `${q.id}. ${q.text}`;
+            document.getElementById('qMedia').innerHTML = q.media || '';
+
+            const area = document.getElementById('qAnswerArea');
+            area.innerHTML = '';
+
+            if (q.type === 'pg') {
+                q.opts.forEach((opt, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'pg-option' + (state.answers[q.id] === oIdx ? ' selected' : '');
+                    btn.innerHTML = `<span class="opt-letter">${letters[oIdx]}</span><span>${opt}</span>`;
+                    btn.onclick = () => {
+                        state.answers[q.id] = oIdx;
+                        saveState();
+                        renderExamUI();
+                    };
+                    area.appendChild(btn);
+                });
+            } else {
+                const ta = document.createElement('textarea');
+                ta.className = 'form-control';
+                ta.placeholder = 'Tuliskan jawaban uraian kamu secara lengkap dan jelas di sini...';
+                ta.value = state.answers[q.id] || '';
+                ta.oninput = () => {
+                    state.answers[q.id] = ta.value;
+                    saveState();
+                    renderNavGrid();
+                };
+                area.appendChild(ta);
+            }
+
+            document.getElementById('btnPrev').disabled = state.currentIndex === 0;
+            const nextBtn = document.getElementById('btnNext');
+            if (state.currentIndex === questions.length - 1) {
+                nextBtn.textContent = 'Selesai & Kirim ✅';
+                nextBtn.onclick = openConfirmModal;
+            } else {
+                nextBtn.textContent = 'Selanjutnya ➔';
+                nextBtn.onclick = nextQuestion;
+            }
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                saveState();
+                renderExamUI();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < questions.length - 1) {
+                state.currentIndex++;
+                saveState();
+                renderExamUI();
+            }
+        }
+
+        /* ==========================================================================
+           KONFIRMASI & HASIL ASESMEN
+           ========================================================================== */
+        function openConfirmModal() {
+            const count = questions.filter(isAnswered).length;
+            const sisa = questions.length - count;
+            document.getElementById('confirmText').innerHTML =
+                sisa === 0
+                    ? 'Semua <strong>15 soal</strong> telah kamu jawab. Apakah kamu yakin ingin mengakhiri asesmen?'
+                    : `Kamu telah menjawab <strong>${count} dari 15 soal</strong> (masih ada <strong>${sisa} soal</strong> belum dijawab). Yakin ingin mengakhiri asesmen?`;
+            document.getElementById('confirmModal').classList.add('open');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('open');
+        }
+
+        function openResetModal() {
+            document.getElementById('resetModal').classList.add('open');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.remove('open');
+        }
+
+        function calculatePGScore() {
+            let correct = 0;
+            questions.filter(q => q.type === 'pg').forEach(q => {
+                if (state.answers[q.id] === q.ans) correct++;
+            });
+            return correct * 5;
+        }
+
+        function finishExam() {
+            closeConfirmModal();
+            state.finished = true;
+            state.finishedAt = new Date().toLocaleString('id-ID');
+            saveState();
+            if (timerInterval) clearInterval(timerInterval);
+            document.getElementById('timerBadge').style.display = 'none';
+            renderResultUI();
+            showView('view-result');
+        }
+
+        function renderResultUI() {
+            const pgScore = calculatePGScore();
+            const answeredCount = questions.filter(isAnswered).length;
+
+            document.getElementById('resNama').textContent = state.student.nama;
+            document.getElementById('resKelasNo').textContent = `${state.student.kelas} • ${state.student.noPeserta}`;
+            document.getElementById('resWaktu').textContent = state.finishedAt || '-';
+            document.getElementById('resTerjawab').textContent = `${answeredCount} / 15`;
+            document.getElementById('resSkorPG').textContent = `${pgScore} / 50`;
+
+            const essayQs = questions.filter(q => q.type === 'uraian');
+            const gradedCount = essayQs.filter(q => state.essayScores[q.id] !== undefined && state.essayScores[q.id] !== '').length;
+
+            if (gradedCount === essayQs.length) {
+                const essayTotal = essayQs.reduce((sum, q) => sum + Number(state.essayScores[q.id] || 0), 0);
+                document.getElementById('resSkorUraian').textContent = `${essayTotal} / 50`;
+                document.getElementById('resNilaiAkhir').textContent = `${pgScore + essayTotal} / 100`;
+                document.getElementById('resStatusUraian').textContent = 'Sudah Dinilai Guru';
+                document.getElementById('resStatusUraian').style.color = 'var(--success)';
+            } else {
+                document.getElementById('resSkorUraian').textContent = `- / 50`;
+                document.getElementById('resNilaiAkhir').textContent = `- / 100`;
+                document.getElementById('resStatusUraian').textContent = 'Menunggu Penilaian Guru';
+                document.getElementById('resStatusUraian').style.color = 'var(--accent-hover)';
+            }
+
+            renderTeacherPanel();
+            drawATSCertificate(pgScore, gradedCount === essayQs.length ? essayQs.reduce((sum, q) => sum + Number(state.essayScores[q.id] || 0), 0) : null);
+        }
+
+        /* ==========================================================================
+           GENERATOR SERTIFIKAT DIGITAL ATS (100% OFFLINE - HTML5 CANVAS)
+           ========================================================================== */
+        function drawATSCertificate(pgScore, essayScore) {
+            const canvas = document.getElementById('atsCertificateCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Latar belakang putih gading elegan
+            ctx.fillStyle = '#fffdf7';
+            ctx.fillRect(0, 0, w, h);
+
+            // Bingkai luar Biru Samudra Maluku
+            ctx.strokeStyle = '#03396c';
+            ctx.lineWidth = 18;
+            ctx.strokeRect(18, 18, w - 36, h - 36);
+
+            // Bingkai dalam Emas / Cengkih
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(36, 36, w - 72, h - 72);
+
+            // Ornamen sudut
+            ctx.fillStyle = '#005b96';
+            const corners = [
+                [27, 27, 130, 27, 27, 130],
+                [w - 27, 27, w - 130, 27, w - 27, 130],
+                [27, h - 27, 130, h - 27, 27, h - 130],
+                [w - 27, h - 27, w - 130, h - 27, w - 27, h - 130]
+            ];
+            corners.forEach(c => {
+                ctx.beginPath();
+                ctx.moveTo(c[0], c[1]);
+                ctx.lineTo(c[2], c[3]);
+                ctx.lineTo(c[4], c[5]);
+                ctx.closePath();
+                ctx.fill();
+            });
+
+            // Header Sekolah
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#005b96';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('SMA NEGERI 29 MALUKU TENGAH', w / 2, 102);
+
+            // Judul Sertifikat
+            ctx.fillStyle = '#03396c';
+            ctx.font = 'bold 46px Georgia, serif';
+            ctx.fillText('SERTIFIKAT', w / 2, 166);
+
+            ctx.fillStyle = '#d97706';
+            ctx.font = 'bold 17px sans-serif';
+            ctx.fillText('TELAH MENGIKUTI ASESMEN TENGAH SEMESTER (ATS)', w / 2, 198);
+
+            // Garis pemisah emas
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(200, 214);
+            ctx.lineTo(w - 200, 214);
+            ctx.stroke();
+
+            // Penerima
+            ctx.fillStyle = '#475569';
+            ctx.font = '17px sans-serif';
+            ctx.fillText('Diberikan kepada:', w / 2, 254);
+
+            // Nama Siswa
+            ctx.fillStyle = '#03396c';
+            ctx.font = 'bold 36px Georgia, serif';
+            ctx.fillText(state.student.nama || 'Peserta Didik', w / 2, 304);
+
+            // Garis bawah nama
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(180, 318);
+            ctx.lineTo(w - 180, 318);
+            ctx.stroke();
+
+            // Kelas & No Peserta
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillText(`Kelas: ${state.student.kelas || '-'}   |   Nomor Peserta: ${state.student.noPeserta || '-'}`, w / 2, 348);
+
+            // Keterangan Mata Pelajaran & Materi
+            ctx.font = '17px sans-serif';
+            ctx.fillText('Pada Mata Pelajaran Ekonomi (Fase E / Kelas X)', w / 2, 384);
+            ctx.font = 'bold 19px sans-serif';
+            ctx.fillStyle = '#005b96';
+            ctx.fillText('Materi Pokok: Permintaan dan Penawaran', w / 2, 412);
+
+            // Badge Skor
+            const scoreLabel = essayScore !== null
+                ? `Nilai Akhir: ${pgScore + essayScore} / 100  (PG: ${pgScore} | Uraian: ${essayScore})`
+                : `Skor PG: ${pgScore} / 50  (Uraian Menunggu Penilaian Guru)`;
+            const badgeW = essayScore !== null ? 460 : 500;
+            ctx.fillStyle = '#e0f2fe';
+            ctx.strokeStyle = '#005b96';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(w / 2 - badgeW / 2, 434, badgeW, 46, 23);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#03396c';
+            ctx.font = 'bold 17px sans-serif';
+            ctx.fillText(scoreLabel, w / 2, 463);
+
+            // Tanggal & Tanda Tangan Guru
+            const today = new Date();
+            const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+            const tglStr = `Maluku Tengah, ${today.getDate()} ${bulan[today.getMonth()]} ${today.getFullYear()}`;
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#475569';
+            ctx.font = '15px sans-serif';
+            ctx.fillText(tglStr, w - 220, 514);
+            ctx.fillText('Guru Mata Pelajaran Ekonomi,', w - 220, 534);
+
+            ctx.fillStyle = '#03396c';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('Emy Lahamusina, SE', w - 220, 586);
+
+            ctx.strokeStyle = '#03396c';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(w - 315, 592);
+            ctx.lineTo(w - 125, 592);
+            ctx.stroke();
+
+            // Info kaki kiri bawah
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'italic 13px sans-serif';
+            ctx.fillText('ATS Offline • SMA Negeri 29 Maluku Tengah', 66, 582);
+        }
+
+        function downloadATSCertificate() {
+            const canvas = document.getElementById('atsCertificateCanvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            const safeName = (state.student.nama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
+            link.download = `Sertifikat_ATS_Ekonomi_${safeName}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Sertifikat ATS berhasil diunduh!');
+        }
+
+        function toggleTeacherPanel() {
+            const p = document.getElementById('teacherPanel');
+            p.style.display = p.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function renderTeacherPanel() {
+            const list = document.getElementById('essayGradingList');
+            list.innerHTML = '';
+            questions.filter(q => q.type === 'uraian').forEach(q => {
+                const ansText = (state.answers[q.id] || '').trim() || '(Tidak dijawab)';
+                const savedScore = state.essayScores[q.id] !== undefined ? state.essayScores[q.id] : '';
+
+                const box = document.createElement('div');
+                box.style.cssText = 'border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:12px; background:#f8fafc;';
+                box.innerHTML = `
+                    <div style="font-weight:700; color:var(--primary-dark); margin-bottom:6px;">Soal ${q.id}: ${q.text}</div>
+                    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:6px; padding:10px; font-size:0.9rem; margin-bottom:8px; white-space:pre-wrap;">${ansText}</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <small style="color:var(--text-muted);"><em>Rubrik: ${q.rubric}</em></small>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <label style="font-size:0.85rem; font-weight:700;">Skor (0–10):</label>
+                            <input type="number" class="form-control essay-score-input" data-qid="${q.id}" min="0" max="10" value="${savedScore}" style="width:76px; padding:6px 8px;">
+                        </div>
+                    </div>
+                `;
+                list.appendChild(box);
+            });
+        }
+
+        function saveTeacherScores() {
+            document.querySelectorAll('.essay-score-input').forEach(inp => {
+                const qid = inp.getAttribute('data-qid');
+                const val = inp.value === '' ? undefined : Math.max(0, Math.min(10, Number(inp.value)));
+                state.essayScores[qid] = val;
+            });
+            saveState();
+            renderResultUI();
+            showToast('Nilai uraian dan Nilai Akhir berhasil diperbarui!');
+        }
+
+        /* ==========================================================================
+           EKSPOR HASIL KE FILE CSV (100% OFFLINE)
+           ========================================================================== */
+        function exportToCSV() {
+            const pgScore = calculatePGScore();
+            const essayQs = questions.filter(q => q.type === 'uraian');
+            const gradedAll = essayQs.every(q => state.essayScores[q.id] !== undefined && state.essayScores[q.id] !== '');
+            const essayScore = gradedAll ? essayQs.reduce((s, q) => s + Number(state.essayScores[q.id]), 0) : '';
+            const totalScore = gradedAll ? pgScore + essayScore : '';
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const headers = [
+                'Nama Lengkap', 'Kelas', 'Nomor Peserta', 'Waktu Selesai',
+                'Skor PG (Maks 50)', 'Skor Uraian (Maks 50)', 'Nilai Akhir (Maks 100)'
+            ];
+            questions.forEach(q => headers.push(`Soal ${q.id}`));
+
+            const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const row = [
+                state.student.nama, state.student.kelas, state.student.noPeserta, state.finishedAt,
+                pgScore, essayScore === '' ? 'Menunggu Penilaian' : essayScore, totalScore === '' ? 'Menunggu Penilaian' : totalScore
+            ];
+            questions.forEach(q => {
+                if (q.type === 'pg') {
+                    row.push(state.answers[q.id] !== undefined ? letters[state.answers[q.id]] : '');
+                } else {
+                    row.push(state.answers[q.id] || '');
+                }
+            });
+
+            const csvContent = '\uFEFF' + headers.map(esc).join(',') + '\n' + row.map(esc).join(',');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const safeName = (state.student.nama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Hasil_ATS_Ekonomi_${safeName}.csv`;
+            link.click();
+            showToast('File CSV berhasil diunduh!');
+        }
+
+        function resetExam() {
+            closeResetModal();
+            if (timerInterval) clearInterval(timerInterval);
+            localStorage.removeItem(STORAGE_KEY);
+            state = {
+                started: false,
+                finished: false,
+                student: { nama: '', kelas: '', noPeserta: '' },
+                durationMin: 60,
+                remainingSec: 3600,
+                currentIndex: 0,
+                answers: {},
+                essayScores: {},
+                finishedAt: ''
+            };
+            document.getElementById('inputNama').value = '';
+            document.getElementById('inputKelas').value = '';
+            document.getElementById('inputNoPeserta').value = '';
+            document.getElementById('timerBadge').style.display = 'none';
+            showView('view-start');
+            showToast('Aplikasi siap digunakan untuk peserta didik berikutnya.');
+        }
+
+        /* ==========================================================================
+           INISIALISASI SAAT HALAMAN DIMUAT
+           ========================================================================== */
+        window.onload = function() {
+            loadState();
+            if (state.finished) {
+                renderResultUI();
+                showView('view-result');
+            } else if (state.started) {
+                renderExamUI();
+                startTimer();
+                showView('view-exam');
+            } else {
+                showView('view-start');
+            }
+        };
+    </script>
+</body>
+</html>
